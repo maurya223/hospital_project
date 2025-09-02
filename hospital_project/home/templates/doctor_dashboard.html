@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f8fb;
+      margin: 0;
+      padding: 0;
+    }
+    .dashboard {
+      max-width: 700px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      color: #1e3d59;
+      margin-bottom: 20px;
+    }
+    .profile-pic {
+      margin: 20px 0;
+    }
+    .profile-pic img {
+      border-radius: 50%;
+      border: 3px solid #0077b6;
+      width: 120px;
+      height: 120px;
+      object-fit: cover;
+    }
+    .address {
+      font-size: 16px;
+      color: #555;
+      margin-top: 15px;
+      line-height: 1.5;
+    }
+    .logout {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 20px;
+      background: #e63946;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+    .logout:hover {
+      background: #d62828;
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard">
+    <h2>Welcome Doctor {{ request.user.first_name }} {{ request.user.last_name }}</h2>
+    
+    {% if request.user.profile_picture %}
+      <div class="profile-pic">
+        <img src="{{ request.user.profile_picture.url }}" alt="Doctor Picture">
+      </div>
+    {% endif %}
+    
+    <div class="address">
+      <strong>Address:</strong><br>
+      {{ request.user.address_line1 }}, {{ request.user.city }}, <br>
+      {{ request.user.state }} - {{ request.user.pincode }}
+    </div>
+
+    <a href="{% url 'logout' %}" class="logout">Logout</a>
+  </div>
+</body>
+</html>
